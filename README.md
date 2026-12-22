@@ -5,11 +5,7 @@ Homebrew tap for TangoEnSkai tools.
 ## Install committer-go
 
 ```bash
-brew tap TangoEnSkai/tap
-brew install committer-go
+brew install --HEAD TangoEnSkai/tap/committer-go
 ```
 
-Or in a single command:
-```bash
-brew install TangoEnSkai/tap/committer-go
-```
+`--HEAD` builds the current source. It is needed until committer-go publishes its first release.
