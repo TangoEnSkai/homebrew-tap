@@ -1,26 +1,19 @@
-# This file is automatically updated by goreleaser on new releases.
-# To install: brew install TangoEnSkai/tap/committer-go
+# There is no tagged release yet, so this builds the current source.
+# GoReleaser replaces this file when committer-go publishes a release.
 class CommitterGo < Formula
   desc "Conventional Commits message validator with AI support"
   homepage "https://github.com/TangoEnSkai/committer-go"
-  version "0.0.0-placeholder"
+  license "MIT"
+  head "https://github.com/TangoEnSkai/committer-go.git", branch: "master"
 
-  on_macos do
-    on_arm do
-      url "https://github.com/TangoEnSkai/committer-go/releases/download/v0.0.0/committer-go_darwin_arm64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-    end
-    on_intel do
-      url "https://github.com/TangoEnSkai/committer-go/releases/download/v0.0.0/committer-go_darwin_amd64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-    end
-  end
+  depends_on "go" => :build
 
   def install
-    bin.install "committer"
+    system "go", "build", *std_go_args(output: bin/"committer"), "./cmd/committer"
   end
 
   test do
-    assert_match "conventional", shell_output("#{bin}/committer --help")
+    system bin/"committer", "lint", "feat: test brew install"
+    shell_output("#{bin}/committer lint 'not conventional'", 1)
   end
 end

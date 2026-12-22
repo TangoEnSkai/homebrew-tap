@@ -1,0 +1,33 @@
+name: Test formula
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put Homebrew on the path
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+      - name: Use this checkout as the tap
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/tangoenskai"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/tangoenskai/homebrew-tap"
+      - run: brew style tangoenskai/tap
+      - run: brew install --HEAD tangoenskai/tap/committer-go
+      - run: brew test --HEAD tangoenskai/tap/committer-go
